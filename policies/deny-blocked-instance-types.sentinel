@@ -2,11 +2,7 @@ import "tfplan/v2" as tfplan
 import "strings"
 
 # Blocked instance types
-blocked_instance_types = [
-	"t2.large",
-	"t2.xlarge",
-	"t2.2xlarge"
-]
+blocked_instance_types = ["t2.large", "t2.xlarge", "t2.2xlarge" ]
 
 # Filter AWS EC2 instances that are being created or updated
 aws_instances = filter tfplan.resource_changes as _, resource_changes {
