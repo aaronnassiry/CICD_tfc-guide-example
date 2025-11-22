@@ -1,4 +1,5 @@
 # Local .terraform directories
+.github/
 **/.terraform/*
 
 # .tfstate files
