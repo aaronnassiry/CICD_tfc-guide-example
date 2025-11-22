@@ -1,4 +1,5 @@
 import "tfplan/v2" as tfplan
+import "strings"
 
 # Blocked instance types
 blocked_instance_types = [
