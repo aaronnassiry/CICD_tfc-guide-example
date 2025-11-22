@@ -23,8 +23,6 @@ blocked_instances = filter aws_instances as _, instance {
 }
 
 print("Ensure no AWS EC2 instances use blocked instance types: " + strings.join(blocked_instance_types, ", "))
-print("Found " + length(aws_instances) + " AWS instance(s) in plan")
-print("Found " + length(blocked_instances) + " blocked instance(s)")
 
 # Rule: No instances should use blocked instance types
 deny_blocked_instance_types = rule {
