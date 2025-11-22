@@ -21,9 +21,15 @@ data "aws_ami" "ubuntu" {
   owners = ["099720109477"] # Canonical
 }
 
+# Get default VPC (or use a specific VPC ID)
+data "aws_vpc" "default" {
+  default = true
+}
+
 resource "aws_security_group" "ec2_sg" {
   name        = "${var.instance_name}-sg"
   description = "Security group for EC2 instance allowing SSH and RDP access"
+  vpc_id      = data.aws_vpc.default.id
 
   ingress {
     description = "SSH access"
@@ -58,8 +64,21 @@ resource "aws_instance" "ubuntu" {
   ami                    = data.aws_ami.ubuntu.id
   instance_type          = var.instance_type
   vpc_security_group_ids = [aws_security_group.ec2_sg.id]
+  subnet_id              = data.aws_subnets.default.ids[0]
 
   tags = {
     Name = var.instance_name
+  }
+}
+
+# Get default subnet in the default VPC
+data "aws_subnets" "default" {
+  filter {
+    name   = "vpc-id"
+    values = [data.aws_vpc.default.id]
+  }
+  filter {
+    name   = "default-for-az"
+    values = ["true"]
   }
 }
