@@ -4,3 +4,7 @@
 policy "allowed-terraform-version" {
   enforcement_level = "hard-mandatory"
 }
+
+policy "deny-blocked-instance-types" {
+  enforcement_level = "hard-mandatory"
+}

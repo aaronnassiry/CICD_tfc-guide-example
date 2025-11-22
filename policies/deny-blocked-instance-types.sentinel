@@ -1,0 +1,47 @@
+import "tfplan/v2" as tfplan
+
+# Blocked instance types
+blocked_instance_types = [
+	"t2.micro",
+	"t2.small",
+	"t2.medium",
+]
+
+# Filter AWS EC2 instances that are being created or updated
+aws_instances = filter tfplan.resource_changes as _, resource_changes {
+	resource_changes.mode is "managed" and
+		resource_changes.type is "aws_instance" and
+		(resource_changes.change.actions contains "create" or
+			resource_changes.change.actions is ["update"])
+}
+
+# Filter instances with blocked instance types
+blocked_instances = filter aws_instances as _, instance {
+	instance.change.after.instance_type in blocked_instance_types
+}
+
+print("Ensure no AWS EC2 instances use blocked instance types: " + strings.join(blocked_instance_types, ", "))
+
+# Rule: No instances should use blocked instance types
+deny_blocked_instance_types = rule {
+	all aws_instances as _, instance {
+		instance.change.after.instance_type not in blocked_instance_types
+	}
+}
+
+// --------------------------------------------------------
+// Name:        deny-blocked-instance-types.sentinel
+// Category:    Compute
+// Provider:    hashicorp/aws
+// Resource:    aws_instance
+// Check:       instance_type is not in blocked_instance_types list
+// --------------------------------------------------------
+// Ensure no AWS EC2 instances use blocked instance types.
+// This policy prevents the use of certain instance types
+// that may be restricted for cost or compliance reasons.
+// --------------------------------------------------------
+
+main = rule {
+	deny_blocked_instance_types
+}
+
