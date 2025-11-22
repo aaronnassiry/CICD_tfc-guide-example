@@ -72,7 +72,7 @@ resource "aws_instance" "ubuntu" {
 }
 
 # Get default subnet in the default VPC
-data "aws_subnets" "default" {
+data "aws_subnet" "default" {
   filter {
     name   = "vpc-id"
     values = [data.aws_vpc.default.id]
