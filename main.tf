@@ -31,33 +31,42 @@ resource "aws_security_group" "ec2_sg" {
   description = "Security group for EC2 instance allowing SSH and RDP access"
   vpc_id      = data.aws_vpc.default.id
 
-  ingress {
-    description = "SSH access"
-    from_port   = 22
-    to_port     = 22
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  ingress {
-    description = "RDP access"
-    from_port   = 3389
-    to_port     = 3389
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  egress {
-    description = "Allow all outbound traffic"
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
   tags = {
     Name = "${var.instance_name}-sg"
   }
+}
+
+# SSH ingress rule
+resource "aws_security_group_rule" "ssh_ingress" {
+  type              = "ingress"
+  description       = "SSH access"
+  from_port         = 22
+  to_port           = 22
+  protocol          = "tcp"
+  cidr_blocks       = ["0.0.0.0/0"]
+  security_group_id = aws_security_group.ec2_sg.id
+}
+
+# RDP ingress rule
+resource "aws_security_group_rule" "rdp_ingress" {
+  type              = "ingress"
+  description       = "RDP access"
+  from_port         = 3389
+  to_port           = 3389
+  protocol          = "tcp"
+  cidr_blocks       = ["0.0.0.0/0"]
+  security_group_id = aws_security_group.ec2_sg.id
+}
+
+# Egress rule - allow all outbound traffic
+resource "aws_security_group_rule" "egress_all" {
+  type              = "egress"
+  description       = "Allow all outbound traffic"
+  from_port         = 0
+  to_port           = 0
+  protocol          = "-1"
+  cidr_blocks       = ["0.0.0.0/0"]
+  security_group_id = aws_security_group.ec2_sg.id
 }
 
 resource "aws_instance" "ubuntu" {
