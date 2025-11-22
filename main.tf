@@ -64,7 +64,7 @@ resource "aws_instance" "ubuntu" {
   ami                    = data.aws_ami.ubuntu.id
   instance_type          = var.instance_type
   vpc_security_group_ids = [aws_security_group.ec2_sg.id]
-  subnet_id              = data.aws_subnet.default.ids[0]
+  subnet_id              = data.aws_subnet.default.id
 
   tags = {
     Name = var.instance_name
