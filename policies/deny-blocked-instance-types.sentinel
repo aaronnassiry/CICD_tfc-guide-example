@@ -3,9 +3,9 @@ import "strings"
 
 # Blocked instance types
 blocked_instance_types = [
-	"t2.micro",
-	"t2.small",
-	"t2.medium",
+	"t2.large",
+	"t2.xlarge",
+	"t2.2xlarge"
 ]
 
 # Filter AWS EC2 instances that are being created or updated
