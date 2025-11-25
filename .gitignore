@@ -1,7 +1,7 @@
 # Local .terraform directories
 .github/
 **/.terraform/*
-*update_github_ip_allowlist.sh*
+
 # .tfstate files
 *.tfstate
 *.tfstate.*
